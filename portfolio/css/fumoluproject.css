@@ -1,0 +1,981 @@
+
+/* ========================================
+   BASIC
+======================================== */
+
+.project-page {
+    --bg: #11131a;
+    --panel: #1b1e29;
+    --text: #f2f0ed;
+    --muted: #a5a5ae;
+    --accent: #c5a875;
+
+    background: var(--bg);
+    color: var(--text);
+}
+
+.project-page * {
+    box-sizing: border-box;
+}
+
+.project-page main {
+    width: 100%;
+    overflow: hidden;
+}
+
+.section {
+    width: min(1100px, 88%);
+    margin: 0 auto;
+    padding: 100px 0;
+}
+
+
+/* ========================================
+   INTRO
+======================================== */
+
+.intro {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 130px;
+}
+
+.intro-title span,
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+}
+
+.intro-title h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    letter-spacing: 0.15em;
+    margin: 20px 0 5px;
+}
+
+.intro-title p {
+    color: var(--accent);
+    letter-spacing: 0.5em;
+}
+
+.intro-text {
+    max-width: 650px;
+    margin-top: 30px;
+    color: var(--muted);
+    line-height: 2;
+}
+
+
+/* ========================================
+   SECTION TITLE
+======================================== */
+
+.section-title {
+    margin-bottom: 30px;
+}
+
+.section-title > span {
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+}
+
+.section-title h2 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    letter-spacing: 0.08em;
+    margin: 12px 0;
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+
+/* ========================================
+   PROMOTIONAL VIDEO
+======================================== */
+
+/* 宣傳片影片 */
+.promo-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #08090d;
+}
+
+/* 宣傳片外框 */
+.promo-slide {
+    display: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    padding: 0;
+    background: transparent;
+}
+
+.promo-slide.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.slider-controls button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #555866;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.slider-controls button:hover {
+    background: var(--accent);
+    color: #11131a;
+}
+
+.slider-controls span {
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+}
+
+
+/* ========================================
+   TAOIST
+======================================== */
+
+.taoist-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 0.8fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.taoist-preview-wrap {
+    position: relative;
+    background: #08090d;
+}
+
+.taoist-preview {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+
+#open-taoist {
+    position: absolute;
+    left: 15px;
+    bottom: 15px;
+    padding: 11px 15px;
+    border: 1px solid rgba(255,255,255,0.5);
+    background: rgba(15,17,24,0.85);
+    color: white;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+#open-taoist:hover {
+    background: var(--accent);
+    color: #11131a;
+}
+
+.taoist-info h3 {
+    font-size: 2.2rem;
+    margin: 15px 0;
+}
+
+.taoist-info > p {
+    color: var(--muted);
+    line-height: 2;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 7px;
+    margin-top: 22px;
+}
+
+.tag-list span {
+    white-space: nowrap;
+    padding: 7px 9px;
+    border: 1px solid #464956;
+    color: var(--muted);
+    font-size: 0.6rem;
+    letter-spacing: 0.03em;
+}
+
+
+/* ========================================
+   YOKAI CARDS
+======================================== */
+
+.yokai-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.yokai-card {
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.yokai-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.yokai-image-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12%;
+    overflow: hidden;
+    background: #171a24;
+}
+
+.yokai-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 鸚哥獨立放大 */
+.yokai-parrot .yokai-image-wrap {
+    padding: 0;
+}
+
+.yokai-parrot .yokai-image {
+    transform: scale(1.3);
+}
+
+.yokai-card h3 {
+    padding: 15px 18px;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+
+/* ========================================
+   MODAL
+======================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal.open {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+}
+
+.modal-bg {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.86);
+    backdrop-filter: blur(7px);
+}
+
+.modal-panel {
+    position: relative;
+    z-index: 1;
+    width: min(620px, 94vw);
+    max-height: 94dvh;
+    padding: 28px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    background: #171a23;
+    border: 1px solid #414451;
+}
+
+.modal-panel::-webkit-scrollbar {
+    display: none;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.modal-panel h2 {
+    margin: 0 45px 18px 0;
+    font-size: 1.8rem;
+}
+
+
+/* ========================================
+   MODAL VIDEO
+======================================== */
+
+/* 妖怪：正方形 */
+.yokai-panel .modal-video-wrap {
+    width: min(100%, 430px);
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+}
+
+/* 道士：16:9 */
+.taoist-panel {
+    width: min(800px, 94vw);
+}
+
+.taoist-panel .modal-video-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.modal-video-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #08090d;
+}
+
+.modal-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.modal-category {
+    display: block;
+    color: var(--accent);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.animation-label {
+    margin: 18px 0 10px;
+    color: var(--accent);
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-align: left;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.action-btn {
+    padding: 8px 16px;
+    border: 1px solid #505361;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.action-btn:hover,
+.action-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #11131a;
+}
+
+.yokai-story {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #414451;
+}
+
+.yokai-story p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   ANIMATION
+======================================== */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .section {
+        width: 90%;
+        padding: 70px 0;
+    }
+
+    .intro {
+        min-height: 55vh;
+        padding-top: 100px;
+    }
+
+    .taoist-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .yokai-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .yokai-card h3 {
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    .modal {
+        padding: 8px;
+    }
+
+    .modal-panel {
+        width: 100%;
+        max-height: 96dvh;
+        padding: 22px 14px;
+    }
+
+    .yokai-panel .modal-video-wrap {
+        width: min(100%, 40dvh);
+    }
+
+    .taoist-panel .modal-video-wrap {
+        width: 100%;
+    }
+
+    .modal-panel h2 {
+        font-size: 1.5rem;
+    }
+
+    .tag-list {
+        gap: 5px;
+    }
+
+    .tag-list span {
+        padding: 6px 7px;
+        font-size: 0.55rem;
+    }
+
+}
+
+/* ========================================
+   VIDEO FRAME FIX
+======================================== */
+
+
+
+/* 道士預覽外框 */
+.taoist-preview-wrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    padding: 0;
+    background: #08090d;
+}
+
+/* 道士預覽影片 */
+.taoist-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+
+/* 道士 Modal 外框 */
+.taoist-panel .modal-video-wrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    padding: 0;
+}
+
+/* 道士 Modal 影片 */
+.taoist-panel .modal-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+
+/* ========================================
+   CARD IMAGE HOVER
+======================================== */
+
+.yokai-image {
+    transition: transform 0.35s ease;
+}
+
+.yokai-card:hover .yokai-image {
+    transform: scale(1.1);
+}
+
+/* 鸚哥原本就比較大，保留原本的放大比例 */
+.yokai-parrot .yokai-image {
+    transform: scale(1.3);
+}
+
+.yokai-parrot:hover .yokai-image {
+    transform: scale(1.43);
+}
+
+/* ========================================
+   MODAL ENTER ANIMATION
+======================================== */
+
+.modal.open .modal-panel {
+    animation: modalEnter 0.5s ease both;
+}
+
+@keyframes modalEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* 道士動作分類 */
+.taoist-action-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 30px;
+    margin-top: 22px;
+}
+
+.action-group-title {
+    margin: 0 0 10px;
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+}
+
+.action-group .action-buttons {
+    justify-content: flex-start;
+    margin-top: 0;
+}
+
+/* 手機版：四個分類垂直排列 */
+@media (max-width: 768px) {
+
+    .taoist-action-groups {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+}
+
+/* ========================================
+   MOBILE INTRO SPACING
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* 開頭介紹區塊 */
+    .intro {
+        min-height: auto;
+        padding-top: 100px;
+        padding-bottom: 25px;
+    }
+
+    /* 大標題下方的介紹文字 */
+    .intro-text {
+        font-size: 0.8rem;
+        line-height: 1.7;
+        margin-top: 16px;
+        max-width: 100%;
+    }
+
+    .section-title {
+        margin-bottom: 20px;
+    }
+
+    .section-title h2 {
+        margin: 10px 0;
+    }
+
+    .taoist-info h3 {
+        font-size: 1.6rem;
+        margin: 6px 0;
+    }
+
+    .taoist-info p {
+        font-size: 0.8rem;
+        margin: 0px;
+    }
+
+    .tag-list {
+        margin-top: 12px;
+    }
+
+
+    /* 01 宣傳片區塊縮短上方間距 */
+    #promo {
+        padding-top: 25px;
+    }
+
+}
+
+
+/* ========================================
+   GAME VISUALS SLIDER
+======================================== */
+
+#game-visuals {
+    overflow: hidden;
+}
+
+.visual-slider {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: 50px auto 0;
+    padding: 0 65px;
+}
+
+.visual-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: visible;
+}
+
+/* 每一個輪播項目 */
+.visual-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 72%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+    pointer-events: none;
+
+    overflow: hidden;
+    border-radius: 12px;
+    background: #171a24;
+    border: 3px solid #343c4d;
+
+    transition:
+        transform 0.5s ease,
+        opacity 0.5s ease,
+        border-color 0.5s ease;
+
+    cursor: pointer;
+}
+
+/* 輪播圖片與影片 */
+.visual-media {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+/* 中央項目 */
+.visual-item.is-active {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    z-index: 3;
+    pointer-events: auto;
+    border-color: #515c70;
+}
+
+/* 左側項目 */
+.visual-item.is-prev {
+    transform: translate(-125%, -50%) scale(0.72);
+    opacity: 0.4;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+/* 右側項目 */
+.visual-item.is-next {
+    transform: translate(25%, -50%) scale(0.72);
+    opacity: 0.4;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+/* 左右箭頭 */
+.visual-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+
+    transform: translateY(calc(-50% - 2px));
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+
+    color: var(--accent);
+    background: rgba(15, 18, 28, 0.85);
+
+    font-size: 1.4rem;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.visual-arrow:hover {
+    color: #151923;
+    background: var(--accent);
+}
+
+.visual-prev {
+    left: 0;
+}
+
+.visual-next {
+    right: 0;
+}
+
+/* 名稱與頁數 */
+.visual-caption {
+    max-width: 850px;
+    margin: 22px auto 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: var(--accent);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+
+/* ========================================
+   VISUAL LIGHTBOX
+======================================== */
+
+.visual-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 5%;
+
+    background: rgba(5, 7, 14, 0.94);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.visual-lightbox.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* 放大圖片／影片容器 */
+.visual-lightbox-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 1200px;
+    max-height: 85vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 放大圖片／影片 */
+.visual-lightbox-content img,
+.visual-lightbox-content video {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 85vh;
+
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* 關閉叉叉 */
+.visual-lightbox-close {
+    position: fixed;
+    top: 25px;
+    right: 35px;
+
+    z-index: 10001;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: translateY(-2px);
+
+    border: 2px solid #747b8d;
+    border-radius: 50%;
+
+    color: #d5d8df;
+    background: rgba(20, 24, 35, 0.9);
+
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.visual-lightbox-close:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* 頁尾 */
+.work-footer {
+    text-align: center;
+    padding: 100px 0 50px;
+}
+
+.work-footer a {
+    color: #a5a5ae;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+}
+
+.work-footer a:hover {
+    color: #ffffff;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .visual-slider {
+        padding: 0 38px;
+        margin-top: 30px;
+    }
+
+    .visual-stage {
+        aspect-ratio: 16 / 9;
+    }
+
+    .visual-item {
+        width: 85%;
+    }
+
+    .visual-item.is-prev {
+        transform: translate(-115%, -50%) scale(0.7);
+    }
+
+    .visual-item.is-next {
+        transform: translate(15%, -50%) scale(0.7);
+    }
+
+    .visual-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+    }
+
+    .visual-caption {
+        padding: 0 10px;
+        font-size: 0.7rem;
+    }
+
+    .visual-lightbox {
+        padding: 15px;
+    }
+
+    .visual-lightbox-close {
+        top: 15px;
+        right: 15px;
+    }
+}

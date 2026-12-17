@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTION & PERSONAL WORKS</title>
+
+    <link rel="stylesheet" href="css/work.css" type="text/css">
+    <link rel="stylesheet" href="css/motion.css" type="text/css">
+
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+</head>
+
+
+<body class="work-page">
+
+    <!-- 頁面標題 -->
+    <header class="work-header  container">
+        <div class="work-subtitle">ANIMATION & CREATIVE WORKS</div>
+        <h1 class="bigtxt">MOTION & <br>PERSONAL WORKS</h1>
+        <p class="work-description">
+            2D Animation, Stop Motion & Personal Creations
+        </p>
+    </header>
+
+
+    <!-- 作品列表 -->
+    <main id="AllWork" class="container motion-list">
+
+        <div id="WorkMotion" class="portfolioMotion-data">
+
+            <article
+                v-for="item in MotionBD"
+                :key="item._id"
+                :id="'motion-' + item._id"
+                class="motion-item"
+                :class="{ 'is-expanded': expandedId === item._id }"
+            >
+
+
+                <div class="motion-media">
+
+                    <!-- 尚未展開：顯示縮圖 -->
+                    <button
+                        v-if="expandedId !== item._id"
+                        class="motion-thumbnail"
+                        type="button"
+                        @click="toggleWork(item._id)"
+                        :aria-label="'播放作品：' + item.heading"
+                    >
+                        <img
+                            :src="item.thumbnailUrl"
+                            :alt="item.alt || item.heading"
+                            loading="lazy"
+                        >
+
+                        <span class="motion-play"></span>
+                    </button>
+
+
+                    <!-- 展開後：YouTube -->
+                    <iframe
+                        v-else-if="item.videoType === 'youtube'"
+                        class="motion-video"
+                        :src="'https://www.youtube-nocookie.com/embed/' + item.youtubeId + '?autoplay=1&playsinline=1'"
+                        :title="item.heading"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                    ></iframe>
+
+
+                    <!-- 展開後：MP4 -->
+                    <video
+                        v-else
+                        class="motion-video"
+                        :src="item.videoUrl"
+                        controls
+                        autoplay
+                        playsinline
+                        preload="metadata"
+                        :loop="item.loop || false"
+                    ></video>
+
+                </div>
+
+
+
+                <!-- 右側：作品資訊 -->
+                <div class="motion-info">
+
+                    <div class="motion-meta">
+                        <span class="motion-category">
+                            {{ item.category }}
+                        </span>
+
+                        <span class="motion-date">
+                            {{ item.date }}
+                        </span>
+                    </div>
+
+                    <h2 class="motion-title">
+                        {{ item.heading }}
+                    </h2>
+
+                    <p class="motion-text">
+                        {{ item.text }}
+                    </p>
+
+                    <!-- 收合按鈕 -->
+                    <button
+                        v-if="expandedId === item._id"
+                        class="motion-close"
+                        type="button"
+                        @click="toggleWork(item._id)"
+                    >
+                        收合影片 −
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </main>
+
+
+    <!-- 返回首頁 -->
+    <footer class="work-footer">
+        <a href="index.html#PORTFOLIO">✦ RETURN TO HOME ✦</a>
+    </footer>
+
+    <script src="js/motion.js"></script>
+
+</body>
+
+</html>

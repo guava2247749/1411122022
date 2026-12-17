@@ -1,0 +1,100 @@
+
+/* ========================================
+   WORK PAGE - BASE STYLE
+   共用作品頁面設定
+======================================== */
+
+/* 頁面基本設定 */
+.work-page {
+    background-color: #10111b;
+    color: #ffffff;
+}
+
+/* 頁面標題區 */
+.work-header {
+    padding-top: 100px;
+    padding-bottom: 70px;
+}
+
+/* 小標題 */
+.work-subtitle {
+    color: #a8a4c9;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+/* 大標題 */
+.work-header .bigtxt {
+    font-size: clamp(40px, 8vw, 90px);
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+/* 標題下方說明 */
+.work-description {
+    color: #aaa;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+/* 頁尾 */
+.work-footer {
+    text-align: center;
+    padding: 100px 0 50px;
+}
+
+.work-footer a {
+    color: #d5d5d5;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+}
+
+.work-footer a:hover {
+    color: #ff8989;
+}
+
+/* 一般連結 */
+.link {
+    text-align: center;
+}
+
+.link a {
+    color: #d5d5d5;
+    text-decoration: none;
+}
+
+.link a:hover {
+    color: #ff8989;
+}
+
+/* 通用間距工具 */
+.space05 { height: 50px; }
+.space1  { height: 100px; }
+.space2  { height: 200px; }
+.space3  { height: 300px; }
+.space4  { height: 400px; }
+.space5  { height: 500px; }
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+
+    .work-header {
+        padding-top: 60px;
+        padding-bottom: 40px;
+    }
+
+    .work-header .bigtxt {
+        letter-spacing: 2px;
+    }
+
+    .work-footer {
+        padding-top: 70px;
+    }
+
+}

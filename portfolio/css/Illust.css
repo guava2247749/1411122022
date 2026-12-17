@@ -1,0 +1,271 @@
+
+/* ========================================
+   ILLUSTRATION
+   瀑布流作品展示
+======================================== */
+
+/* 瀑布流排列 */
+.work-grid {
+    columns: 4;
+    column-gap: 25px;
+}
+
+/* 單一作品 */
+.work-item {
+    display: block;
+    width: 100%;
+
+    margin: 0 0 25px;
+    padding: 0;
+
+    break-inside: avoid;
+    overflow: hidden;
+
+    border: none;
+    background: transparent;
+
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* 圖片容器 */
+.work-image {
+    width: 100%;
+    overflow: hidden;
+
+    background-color: #191a27;
+}
+
+/* 作品圖片 */
+.work-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    transition: transform 0.5s ease;
+}
+
+/* 滑鼠移入效果 */
+.work-item:hover .work-image img {
+    transform: scale(1.035) ;
+}
+
+.work-item:hover{
+    transform: scale(1.07);    
+}
+
+/* ========================================
+   ILLUSTRATION LIGHTBOX
+   作品放大視窗
+======================================== */
+
+.illust-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 5%;
+
+    background: rgba(5, 7, 14, 0.94);
+}
+
+/* 視窗內容 */
+.illust-modal-panel {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 40px;
+
+    width: 100%;
+    max-width: 1200px;
+    max-height: 85vh;
+}
+
+/* 放大圖片 */
+.illust-modal-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+.illust-modal-image img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 82vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+}
+
+/* 作品資訊 */
+
+.illust-modal-info {
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+    padding: 30px;
+}
+
+.illust-modal-info h2 {
+    color: #ffffff;
+    font-size: clamp(20px, 2.5vw, 30px);
+    margin: 0 0 15px;
+}
+
+.illust-modal-info p {
+    color: #a5a5b5;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-line;
+    margin: 0;
+}
+
+.illust-modal-info span {
+    margin-top: auto;
+    align-self: flex-end;
+}
+
+/* 關閉按鈕 */
+.illust-modal-close {
+    position: absolute;
+    top: -45px;
+    right: -5px;
+    z-index: 2;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid #747b8d;
+    border-radius: 50%;
+
+    color: #d5d8df;
+    background: rgba(20, 24, 35, 0.9);
+
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.illust-modal-close:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+
+/* ========================================
+   LIGHTBOX ANIMATION
+   淡入 + 由下往上
+======================================== */
+
+.illust-modal-enter-active,
+.illust-modal-leave-active {
+    transition: opacity 0.3s ease;
+}
+
+.illust-modal-enter-from,
+.illust-modal-leave-to {
+    opacity: 0;
+}
+
+/* 圖片入場 */
+.illust-modal-enter-active .illust-modal-image {
+    transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.illust-modal-enter-from .illust-modal-image {
+    transform: translateY(25px);
+    opacity: 0;
+}
+
+/* 文字稍微延遲入場 */
+.illust-modal-enter-active .illust-modal-info {
+    transition: transform 0.5s ease 0.12s, opacity 0.5s ease 0.12s;
+}
+
+.illust-modal-enter-from .illust-modal-info {
+    transform: translateY(25px);
+    opacity: 0;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+
+    /* 瀑布流改為兩欄 */
+    .work-grid {
+        columns: 2;
+        column-gap: 14px;
+    }
+
+    .work-item {
+        margin-bottom: 14px;
+    }
+
+    /* 放大視窗改為上下排列 */
+    .illust-modal {
+        padding: 55px 18px 25px;
+        overflow-y: auto;
+        align-items: flex-start;
+    }
+
+    .illust-modal-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        max-height: none;
+        margin: auto 0;
+    }
+
+    .illust-modal-image img {
+        max-width: 100%;
+        max-height: 55vh;
+    }
+
+    .illust-modal-info {
+        width: 100%;
+        padding: 0 5px;
+    }
+
+    .illust-modal-info h2 {
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    .illust-modal-info p {
+        font-size: 13px;
+    }
+
+    .illust-modal-close {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+    }
+
+}

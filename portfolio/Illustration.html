@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Illustrate</title>
+    <link href="css/work.css" rel="stylesheet">
+    <link href="css/illust.css" rel="stylesheet">
+
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    
+</head>
+
+<body class="work-page">
+
+    <!-- 頁面標題 -->
+    <section class="work-header container">
+        <p class="work-subtitle">PORTFOLIO / 01</p>
+        <h1 class="bigtxt">ILLUSTRATION</h1>
+        <p class="work-description">
+            Selected works & personal projects.
+        </p>
+    </section>
+
+    <!-- 作品展示 -->
+    <div id="AllWork" class="container">
+
+        <div id="WorkCF" class="portfolioIlust-data">
+
+            <!-- 瀑布流 -->
+            <div class="work-grid">
+
+                <button
+                    v-for="item in IlustBD"
+                    :key="item.imageUrl"
+                    class="work-item"
+                    type="button"
+                    @click="openWork(item)"
+                >
+                    <div class="work-image">
+                        <img
+                            :src="item.imageUrl"
+                            :alt="item.alt || item.heading"
+                            loading="lazy"
+                        >
+                    </div>
+                </button>
+
+            </div>
+
+            <!-- 作品放大視窗 -->
+            <Transition name="illust-modal">
+
+                <div
+                    v-if="selectedWork"
+                    class="illust-modal"
+                    @click.self="closeWork"
+                >
+
+                    <div class="illust-modal-panel">
+
+                        <!-- 關閉按鈕 -->
+                        <button
+                            class="illust-modal-close"
+                            type="button"
+                            @click="closeWork"
+                        >
+                            ×
+                        </button>
+
+                        <!-- 作品圖片 -->
+                        <div class="illust-modal-image">
+                            <img
+                                :src="selectedWork.imageUrl"
+                                :alt="selectedWork.alt || selectedWork.heading"
+                            >
+                        </div>
+
+                        <!-- 作品資訊 -->
+                        <div class="illust-modal-info">
+                            <h2>{{ selectedWork.heading }}</h2>
+                            <p>{{ selectedWork.text }}</p>
+                            
+                            <span v-if="selectedWork.date" class="illust-modal-date">
+                                {{ selectedWork.date }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </Transition>
+
+        </div>
+
+    </div>
+
+    <!-- 返回首頁 -->
+    <footer class="work-footer">
+        <a href="index.html#PORTFOLIO">✦ RETURN TO HOME ✦</a>
+    </footer>
+
+    <script src="js/IllustrateVue.js"></script>
+
+</body>
+
+</html>

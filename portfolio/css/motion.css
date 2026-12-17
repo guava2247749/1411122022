@@ -1,0 +1,314 @@
+
+/* =================================
+   MOTION & PERSONAL WORKS
+================================= */
+
+/* ===== 作品列表 ===== */
+
+.motion-list {
+    max-width: 1100px;
+    padding-bottom: 60px;
+}
+
+.portfolioMotion-data {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ===== 單筆作品 ===== */
+
+.motion-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 30px;
+
+    padding: 35px 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+
+    align-items: start;
+
+    transition: padding 0.4s ease;
+
+    scroll-margin-top: -5px;
+}
+
+
+/* ===== 左側影片區 ===== */
+
+.motion-media {
+    width: 100%;
+    min-width: 0;
+}
+
+.motion-thumbnail {
+    position: relative;
+    display: block;
+    width: 80%;
+    padding: 0;
+    border: none;
+    margin-left: 10%;
+    background: #191a26;
+    cursor: pointer;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+}
+
+.motion-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.5s ease,
+                opacity 0.5s ease;
+}
+
+.motion-thumbnail:hover img {
+    transform: scale(1.04);
+    opacity: 0.8;
+}
+
+
+/* 白色播放三角形 */
+
+.motion-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 0;
+    height: 0;
+
+    border-top: 13px solid transparent;
+    border-bottom: 13px solid transparent;
+    border-left: 20px solid #fff;
+
+    transform: translate(-40%, -50%);
+    filter: drop-shadow(0 1px 4px rgba(0,0,0,0.6));
+
+    transition: transform 0.3s ease;
+}
+
+.motion-thumbnail:hover .motion-play {
+    transform: translate(-40%, -50%) scale(1.2);
+}
+
+
+/* 影片播放器 */
+
+.motion-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    display: block;
+    border: none;
+    object-fit: contain
+}
+
+
+/* ===== 右側作品資訊 ===== */
+
+.motion-info {
+    padding: 8px 0;
+    min-width: 0;
+}
+
+.motion-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 14px;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #999;
+}
+
+.motion-category {
+    color: #c3b8e8;
+}
+
+.motion-date {
+    color: #777;
+}
+
+.motion-title {
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.5;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.motion-text {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-line;
+    margin-bottom: 0;
+}
+
+
+/* 收合按鈕 */
+
+.motion-close {
+    margin-top: 22px;
+    padding: 7px 16px;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 3px;
+
+    background: transparent;
+    color: #ccc;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.motion-close:hover {
+    color: #fff;
+    border-color: #ff8989;
+    background: rgba(255,137,137,0.08);
+}
+
+
+/* =================================
+   展開狀態
+================================= */
+
+.motion-item.is-expanded {
+    grid-template-columns: 1fr;
+
+    padding: 55px 15px;
+    gap: 25px;
+}
+
+
+/* 展開後影片置中 */
+
+.motion-item.is-expanded .motion-media {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+
+/* 展開後資訊置中 */
+
+.motion-item.is-expanded .motion-info {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+
+/* 展開後標題與介紹 */
+
+.motion-item.is-expanded .motion-title {
+    font-size: clamp(22px, 3vw, 30px);
+}
+
+
+
+
+/* =================================
+   手機版
+================================= */
+
+@media (max-width: 767px) {
+
+    .work-header {
+        padding-bottom: 10px;
+    }
+    /* 小標題 */
+    .work-subtitle {
+        letter-spacing: 4px;
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    /* 大標題 */
+    .work-header .bigtxt {
+        font-size: clamp(20px, 8vw, 90px);
+        letter-spacing: 5px;
+        margin-bottom: 15px;
+    }
+
+    /* 標題下方說明 */
+    .work-description {
+        letter-spacing: 1px;
+        line-height: 1.3;
+    }
+
+    .motion-list {
+        max-width: 460px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .motion-item {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 25px 5px;
+    }
+
+    .motion-thumbnail {
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    .motion-info {
+        padding: 0;
+    }
+
+    .motion-title {
+        font-size: 21px;
+    }
+
+    .motion-text {
+        font-size: 13px;
+    }
+
+    .motion-item.is-expanded {
+        grid-template-columns: 1fr;
+        padding: 35px 5px;
+        gap: 18px;
+    }
+
+    /* 手機版展開後，影片區域延伸至接近螢幕寬度 */
+
+    .motion-item.is-expanded {
+        width: calc(100vw - 24px);
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .motion-item.is-expanded .motion-media,
+    .motion-item.is-expanded .motion-info {
+        width: 100%;
+        max-width: none;
+    }
+
+    .motion-item.is-expanded .motion-video {
+        width: 100%;
+    }
+
+    .motion-item.is-expanded .motion-media,
+    .motion-item.is-expanded .motion-info {
+        width: 100%;
+    }
+
+    .motion-footer {
+        padding-top: 60px;
+    }
+
+    
+}

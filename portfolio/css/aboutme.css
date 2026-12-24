@@ -1,0 +1,388 @@
+
+/* ========================================
+   ABOUT ME
+======================================== */
+
+.about-page {
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(91, 83, 150, 0.13), transparent 40%),
+        radial-gradient(ellipse at 85% 65%, rgba(75, 104, 150, 0.10), transparent 40%),
+        #10111b;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: clip;
+}
+
+
+/* 頁面標題 */
+
+.about-header {
+    text-align: center;
+    padding: 80px 20px 60px;
+}
+
+.about-header .bigtxt {
+    font-size: clamp(40px, 8vw, 90px);
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.about-header p {
+    color: #a8a4c9;
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+
+/* 主要內容 */
+
+.about-container {
+    width: min(1000px, 88%);
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   PROFILE
+======================================== */
+
+.about-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    padding: 20px 0 100px;
+}
+
+.about-avatar {
+    width: 40%;
+    max-width: 300px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.about-avatar img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.about-intro {
+    flex: 1;
+}
+
+.about-name {
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.about-role {
+    color: #a8a4c9;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.about-description {
+    color: #d0cfda;
+    font-size: 15px;
+    line-height: 2.1;
+    letter-spacing: 1px;
+}
+
+
+/* ========================================
+   SKILLS & TOOLS
+======================================== */
+
+.about-skills {
+    padding: 50px 0 100px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.about-section-title {
+    color: #fff;
+    font-size: clamp(24px, 4vw, 34px);
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.about-skill-group {
+    max-width: 760px;
+    margin: 0 auto 45px;
+    padding: 0 20px 25px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.about-skill-group h3 {
+    color: #a8a4c9;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.about-tool {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.about-tool-name {
+    color: #fff;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.about-tool-desc {
+    color: #9998aa;
+    font-size: 13px;
+    text-align: right;
+}
+
+
+
+/* ========================================
+   PROFILE VIDEO
+======================================== */
+
+.about-video-section {
+    padding: 50px 0 80px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+/* 影片容器 */
+.about-video-player {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 尚未開啟的縮圖 */
+.about-video-trigger {
+    position: relative;
+    display: block;
+
+    width: 30vw;
+    max-width: 460px;
+    min-width: 220px;
+
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    padding: 0;
+
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    background: #191a27;
+
+    cursor: pointer;
+
+    transition:
+        width 0.6s ease,
+        border-color 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.about-video-trigger:hover {
+    border-color: #a8a4c9;
+}
+
+.about-video-trigger img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    transition: opacity 0.3s ease;
+}
+
+.about-video-trigger:hover img {
+    opacity: 0.7;
+}
+
+
+/* 播放按鈕 */
+.about-video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+.about-video-play::after {
+    content: "";
+    position: absolute;
+
+    top: 50%;
+    left: 54%;
+
+    transform: translate(-50%, -50%);
+
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 12px solid #fff;
+}
+
+
+/* 尚未展開時隱藏影片 */
+.about-video-player video {
+    display: none;
+    width: 60vw;
+    max-width: 1200px;
+    height: auto;
+
+    border-radius: 8px;
+    background: #000;
+
+    opacity: 0;
+}
+
+
+/* 展開狀態 */
+.about-video-player.is-expanded .about-video-trigger {
+    display: none;
+}
+
+.about-video-player.is-expanded video {
+    display: block;
+
+    animation: aboutVideoReveal 0.6s ease forwards;
+}
+
+@keyframes aboutVideoReveal {
+    from {
+        width: 30vw;
+        opacity: 0;
+    }
+
+    to {
+        width: 60vw;
+        opacity: 1;
+    }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+
+    .about-video-trigger {
+        width: 40vw;
+        min-width: 0;
+    }
+
+    .about-video-player.is-expanded video {
+        animation-name: aboutVideoRevealMobile;
+    }
+
+    @keyframes aboutVideoRevealMobile {
+        from {
+            width: 40vw;
+            opacity: 0;
+        }
+
+        to {
+            width: 100%;
+            opacity: 1;
+        }
+    }
+
+}
+
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+
+    .about-header {
+        padding: 60px 20px 40px;
+    }
+
+    .about-header .bigtxt {
+        letter-spacing: 2px;
+    }
+
+    .about-container {
+        width: 88%;
+    }
+
+    .about-profile {
+        flex-direction: column;
+        gap: 25px;
+        padding-bottom: 70px;
+        text-align: center;
+    }
+
+    .about-avatar {
+        width: 40%;
+        max-width: 220px;
+    }
+
+    .about-description {
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .about-skills,
+    .about-video-section {
+        padding-top: 40px;
+        padding-bottom: 60px;
+    }
+
+    .about-section-title {
+        margin-bottom: 35px;
+        letter-spacing: 2px;
+    }
+
+    .about-skill-group {
+        padding-left: 5px;
+        padding-right: 5px;
+        margin-bottom: 35px;
+    }
+
+    .about-tool {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .about-tool-desc {
+        text-align: left;
+    }
+
+    .about-video-trigger {
+        width: 75vw;
+        min-width: 0;
+    }
+
+    .about-video-modal {
+        padding: 15px;
+    }
+
+    .about-video-modal-content {
+        width: 90vw;
+    }
+
+    .about-video-close {
+        top: -38px;
+    }
+
+}

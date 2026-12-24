@@ -386,3 +386,242 @@
     }
 
 }
+
+
+/* ========================================
+   STARLIGHT BACKGROUND
+======================================== */
+
+/* 背景圖層 */
+.about-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* 確保頁面內容在星空上方 */
+.about-page > :not(.about-background) {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ========================================
+   紫藍色光暈
+======================================== */
+
+.about-glow {
+    position: absolute;
+    width: 65vw;
+    height: 65vw;
+    max-width: 900px;
+    max-height: 900px;
+
+    top: -25%;
+    left: -20%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(92, 76, 160, 0.16) 0%,
+        rgba(65, 91, 150, 0.08) 40%,
+        transparent 70%
+    );
+
+    filter: blur(30px);
+
+    animation: aboutGlowDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes aboutGlowDrift {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(20vw, 15vh) scale(1.15);
+    }
+
+    100% {
+        transform: translate(45vw, 35vh) scale(0.9);
+    }
+}
+
+
+/* 第二道較小的光暈 */
+.about-glow::after {
+    content: "";
+    position: absolute;
+
+    width: 65%;
+    height: 65%;
+
+    right: -80%;
+    bottom: -100%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(91, 115, 170, 0.13),
+        transparent 70%
+    );
+
+    filter: blur(35px);
+}
+
+
+/* ========================================
+   星點
+======================================== */
+
+.about-starfield {
+    position: absolute;
+    inset: 0;
+}
+
+.about-star {
+    position: absolute;
+
+    left: var(--star-x);
+    top: var(--star-y);
+
+    width: var(--star-size);
+    height: var(--star-size);
+
+    border-radius: 50%;
+    background: #fff;
+
+    opacity: var(--star-opacity);
+
+    box-shadow:
+        0 0 5px rgba(255,255,255,0.5),
+        0 0 12px rgba(177,175,255,0.3);
+
+    animation:
+        aboutTwinkle var(--star-duration) ease-in-out
+        var(--star-delay) infinite alternate,
+        aboutFloat var(--float-duration) ease-in-out
+        var(--star-delay) infinite alternate;
+}
+
+
+/* 閃爍 */
+@keyframes aboutTwinkle {
+    0% {
+        opacity: 0.15;
+        transform: scale(0.7);
+    }
+
+    100% {
+        opacity: var(--star-opacity);
+        transform: scale(1.3);
+    }
+}
+
+
+/* 微幅漂浮 */
+@keyframes aboutFloat {
+    0% {
+        translate: 0 0;
+    }
+
+    100% {
+        translate: 8px -12px;
+    }
+}
+
+
+/* ========================================
+   標題裝飾星星
+======================================== */
+
+.about-header .bigtxt::after,
+.about-section-title::after {
+    content: " ✦";
+
+    display: inline-block;
+    color: #aaa4e5;
+
+    font-size: 0.55em;
+    vertical-align: top;
+
+    margin-left: 8px;
+
+    animation: aboutTitleSparkle 3s ease-in-out infinite;
+}
+
+@keyframes aboutTitleSparkle {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.85) rotate(-10deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15) rotate(10deg);
+    }
+}
+
+
+/* ========================================
+   區塊細節
+======================================== */
+
+/* 技能區塊的分隔線 */
+.about-skill-group {
+    position: relative;
+}
+
+.about-skill-group::before {
+    content: "✧";
+
+    position: absolute;
+    left: -18px;
+    top: 0;
+
+    color: rgba(168,164,201,0.65);
+    font-size: 15px;
+
+    animation: aboutTwinkle 3s ease-in-out infinite alternate;
+}
+
+
+/* 手機版調整 */
+@media (max-width: 767px) {
+
+    .about-glow {
+        width: 110vw;
+        height: 110vw;
+        top: -10%;
+        left: -35%;
+    }
+
+    .about-star {
+        box-shadow:
+            0 0 4px rgba(255,255,255,0.4),
+            0 0 8px rgba(177,175,255,0.2);
+    }
+
+    .about-skill-group::before {
+        left: -12px;
+    }
+
+}
+
+
+/* 使用者偏好減少動態時 */
+@media (prefers-reduced-motion: reduce) {
+
+    .about-glow,
+    .about-star,
+    .about-header .bigtxt::after,
+    .about-section-title::after,
+    .about-skill-group::before {
+        animation: none !important;
+    }
+
+}

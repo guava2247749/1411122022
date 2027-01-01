@@ -1,6 +1,6 @@
 body {
     background: url('../images/starry sky.jpg')repeat !important;
-    background-size: 600px 600px !important; /* 將圖片縮小到 100px 寬和高 */
+    background-size: 1000px 1000px !important; /* 將圖片縮小到 100px 寬和高 */
     background-position: top center; /* 背景圖片從左上角開始重複 */
     margin: 0;
     padding: 0;
@@ -183,6 +183,10 @@ html.gsap-pending #designer {
 
 /* 手機版 */
 @media (max-width: 767px) {
+
+    body {
+        background-size: 600px 600px !important; /* 將圖片縮小到 100px 寬和高 */       
+    }
 
     /* TOP 區塊 */
     #TOP {

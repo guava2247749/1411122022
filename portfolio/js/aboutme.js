@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (starfield) {
 
-        const starCount = window.innerWidth <= 767 ? 22 : 36;
+        const starCount = window.innerWidth <= 767 ? 12 : 20;
 
         for (let i = 0; i < starCount; i++) {
 

@@ -118,7 +118,7 @@
 }
 
 .about-skill-group h3 {
-    color: #a8a4c9;
+    color: #ff8989;
     font-size: 13px;
     letter-spacing: 3px;
     margin-bottom: 22px;
@@ -133,13 +133,13 @@
 }
 
 .about-tool-name {
-    color: #fff;
+    color: #dfdee6;
     font-size: 16px;
     letter-spacing: 1px;
 }
 
 .about-tool-desc {
-    color: #9998aa;
+    color: #bcbbc9;
     font-size: 13px;
     text-align: right;
 }
@@ -412,72 +412,215 @@
    紫藍色光暈
 ======================================== */
 
+.about-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* 第一層：原始星空圖片 */
+.about-image {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            rgba(110, 136, 233, 0.3),
+            rgba(70, 64, 135, 0.28)
+        ),
+        url("../images/starry sky.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.85;
+}
+
+/* 星雲光霧 */
+.about-nebula {
+    position: absolute;
+    inset: -15%;
+
+    background:
+        radial-gradient(
+            ellipse at 25% 25%,
+            rgba(148, 70, 220, 0.16),
+            transparent 20%
+        ),
+        radial-gradient(
+            ellipse at 0% 10%,
+            rgba(148, 70, 220, 0.10),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 75% 60%,
+            rgba(18, 10, 251, 0.08),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 48% 95%,
+            rgba(233, 18, 248, 0.1),
+            transparent 20%
+        );
+
+    filter: blur(35px);
+    opacity: 0.9;
+
+    animation: aboutNebulaDrift 35s ease-in-out infinite alternate;
+}
+
+@keyframes aboutNebulaDrift {
+    0% {
+        transform: translate(-2%, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(2%, -1%) scale(1.06);
+    }
+
+    100% {
+        transform: translate(-1%, 2%) scale(1.02);
+    }
+}
+
+/* 流星容器 */
+.about-meteors {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* 流星本體 */
+.about-meteor {
+    position: absolute;
+    width: 75px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(170, 215, 255, 0.55),
+        rgba(235, 248, 255, 0.9)
+    );
+
+    border-radius: 50%;
+    opacity: 0;
+
+    filter: drop-shadow(
+        0 0 3px rgba(140, 200, 255, 0.6)
+    );
+
+    transform: rotate(25deg);
+    animation: meteorFly 28s linear infinite;
+}
+
+/* 第一顆 */
+.meteor-one {
+    top: 18%;
+    left: 5%;
+    animation-duration: 26s;
+    animation-delay: 0s;
+}
+
+/* 第二顆 */
+.meteor-two {
+    top: 45%;
+    left: 15%;
+    animation-duration: 32s;
+    animation-delay: 9s;
+}
+
+/* 第三顆 */
+.meteor-three {
+    top: 72%;
+    left: 0%;
+    animation-duration: 38s;
+    animation-delay: 19s;
+}
+
+/* 流星移動 */
+@keyframes meteorFly {
+    0%, 70% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(25deg);
+    }
+
+    73% {
+        opacity: 0.75;
+    }
+
+    82% {
+        opacity: 0.55;
+        transform: translate(45vw, 20vw) rotate(25deg);
+    }
+
+    85%, 100% {
+        opacity: 0;
+        transform: translate(55vw, 25vw) rotate(25deg);
+    }
+}
+
+@media (max-width: 767px) {
+    .about-meteor {
+        width: 50px;
+    }
+
+    @keyframes meteorFly {
+        0%, 70% {
+            opacity: 0;
+            transform: translate(0, 0) rotate(25deg);
+        }
+
+        73% {
+            opacity: 0.7;
+        }
+
+        82% {
+            opacity: 0.5;
+            transform: translate(55vw, 25vw) rotate(25deg);
+        }
+
+        85%, 100% {
+            opacity: 0;
+            transform: translate(65vw, 30vw) rotate(25deg);
+        }
+    }
+}
+
+/* 第二層：緩慢移動的光暈 */
 .about-glow {
     position: absolute;
     width: 65vw;
     height: 65vw;
     max-width: 900px;
     max-height: 900px;
-
     top: -25%;
     left: -20%;
-
     border-radius: 50%;
-
     background: radial-gradient(
         circle,
-        rgba(92, 76, 160, 0.16) 0%,
-        rgba(65, 91, 150, 0.08) 40%,
+        rgba(92, 76, 160, 0.10) 0%,
+        rgba(65, 91, 150, 0.05) 40%,
         transparent 70%
     );
-
-    filter: blur(30px);
-
-    animation: aboutGlowDrift 22s ease-in-out infinite alternate;
+    filter: blur(40px);
+    animation: aboutGlowDrift 28s ease-in-out infinite alternate;
 }
 
 @keyframes aboutGlowDrift {
     0% {
         transform: translate(0, 0) scale(1);
     }
-
     50% {
-        transform: translate(20vw, 15vh) scale(1.15);
+        transform: translate(20vw, 15vh) scale(1.1);
     }
-
     100% {
-        transform: translate(45vw, 35vh) scale(0.9);
+        transform: translate(40vw, 30vh) scale(0.95);
     }
 }
 
-
-/* 第二道較小的光暈 */
-.about-glow::after {
-    content: "";
-    position: absolute;
-
-    width: 65%;
-    height: 65%;
-
-    right: -80%;
-    bottom: -100%;
-
-    border-radius: 50%;
-
-    background: radial-gradient(
-        circle,
-        rgba(91, 115, 170, 0.13),
-        transparent 70%
-    );
-
-    filter: blur(35px);
-}
-
-
-/* ========================================
-   星點
-======================================== */
-
+/* 第三層：動態星星 */
 .about-starfield {
     position: absolute;
     inset: 0;
@@ -485,53 +628,144 @@
 
 .about-star {
     position: absolute;
-
     left: var(--star-x);
     top: var(--star-y);
-
     width: var(--star-size);
     height: var(--star-size);
-
     border-radius: 50%;
-    background: #fff;
-
+    background: #ffffff;
     opacity: var(--star-opacity);
-
     box-shadow:
         0 0 5px rgba(255,255,255,0.5),
         0 0 12px rgba(177,175,255,0.3);
-
     animation:
-        aboutTwinkle var(--star-duration) ease-in-out
-        var(--star-delay) infinite alternate,
-        aboutFloat var(--float-duration) ease-in-out
-        var(--star-delay) infinite alternate;
+        aboutTwinkle var(--star-duration) ease-in-out var(--star-delay) infinite alternate,
+        aboutFloat var(--float-duration) ease-in-out var(--star-delay) infinite alternate;
 }
 
 
-/* 閃爍 */
+
 @keyframes aboutTwinkle {
     0% {
         opacity: 0.15;
         transform: scale(0.7);
     }
-
     100% {
         opacity: var(--star-opacity);
         transform: scale(1.3);
     }
 }
 
-
-/* 微幅漂浮 */
 @keyframes aboutFloat {
     0% {
         translate: 0 0;
     }
+    100% {
+        translate: 5px -8px;
+    }
+}
+
+/* 特別亮的星星 */
+.about-highlight-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffffff;
+
+    box-shadow:
+        0 0 4px rgba(255,255,255,0.9),
+        0 0 9px rgba(170,210,255,0.8),
+        0 0 18px rgba(100,170,255,0.45);
+
+    animation: highlightTwinkle 4s ease-in-out infinite alternate;
+}
+
+/* 三顆星星的位置 */
+.star-one {
+    top: 14%;
+    left: 22%;
+}
+
+.star-two {
+    top: 48%;
+    left: 82%;
+    animation-delay: 1.5s;
+}
+
+.star-three {
+    top: 78%;
+    left: 10%;
+    animation-delay: 2.8s;
+}
+
+@keyframes highlightTwinkle {
+    0% {
+        opacity: 0.65;
+        transform: scale(1);
+    }
 
     100% {
-        translate: 8px -12px;
+        opacity: 1;
+        transform: scale(1.4);
     }
+}
+
+/* 手機版 */
+@media (max-width: 767px) {
+    .about-glow {
+        width: 110vw;
+        height: 110vw;
+        top: -10%;
+        left: -35%;
+    }
+
+    .star-one {
+        top: 14%;
+        left: 22%;
+    }
+
+    .star-two {
+        top: 48%;
+        left: 82%;
+        animation-delay: 1.5s;
+    }
+
+    .star-three {
+        top: 85%;
+        left: 15%;
+        animation-delay: 2.8s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-glow,
+    .about-star {
+        animation: none !important;
+    }
+    .about-meteor {
+        /* 原本的流星樣式 */
+            position: absolute;
+            width: 75px;
+            height: 1px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(170, 215, 255, 0.55),
+                rgba(235, 248, 255, 0.9)
+            );
+
+            border-radius: 50%;
+            opacity: 0;
+
+            filter: drop-shadow(
+                0 0 3px rgba(140, 200, 255, 0.6)
+            );
+
+            transform: rotate(25deg);
+            animation: meteorFly 28s linear infinite;
+            }
 }
 
 
@@ -539,12 +773,11 @@
    標題裝飾星星
 ======================================== */
 
-.about-header .bigtxt::after,
-.about-section-title::after {
+.about-header .bigtxt::after {
     content: " ✦";
 
     display: inline-block;
-    color: #aaa4e5;
+    color: #ff8989;
 
     font-size: 0.55em;
     vertical-align: top;
@@ -556,37 +789,104 @@
 
 @keyframes aboutTitleSparkle {
     0%, 100% {
-        opacity: 0.45;
-        transform: scale(0.85) rotate(-10deg);
+        opacity: 0.6;
+        transform: scale(0.8) rotate(10deg);
     }
 
     50% {
         opacity: 1;
-        transform: scale(1.15) rotate(10deg);
+        transform: scale(1) rotate(10deg);
     }
 }
 
+.about-section-title::after {
+    content: " ✦";
 
+    display: inline-block;
+    color: #ff8989;
+
+    font-size: 0.55em;
+    vertical-align: top;
+
+    margin-left: 5px;
+    
+    animation: aboutTitleSparkle2 2s ease-in-out infinite
+}
+
+.about-section-title::before {
+    content: " ✦";
+
+    display: inline-block;
+    color: #ff8989;
+
+    font-size: 0.55em;
+    vertical-align: bottom;
+
+    margin-right: 5px;
+    
+    animation: aboutTitleSparkle3 2s ease-in-out infinite
+}
+
+@keyframes aboutTitleSparkle2 {
+    0%, 100% {
+        
+        transform: scale(1.0) rotate(-5deg);
+    }
+
+    50% {
+        
+        transform: scale(1.0) rotate(30deg);
+    }
+}
+
+@keyframes aboutTitleSparkle3 {
+    0%, 100% {
+        
+        transform: scale(1.0) rotate(5deg);
+    }
+
+    50% {
+        
+        transform: scale(1.0) rotate(-30deg);
+    }
+}
 /* ========================================
    區塊細節
 ======================================== */
 
 /* 技能區塊的分隔線 */
-.about-skill-group {
+/* 技能分類標題旁的星星 */
+.about-skill-group h3 {
     position: relative;
 }
 
-.about-skill-group::before {
+.about-skill-group h3::before {
     content: "✧";
 
     position: absolute;
-    left: -18px;
-    top: 0;
+    left: -14px;
+    top: 50%;
+    translate: 0 -53%;
 
-    color: rgba(168,164,201,0.65);
-    font-size: 15px;
+    color: #ff8989;
+    font-size: 14px;
 
-    animation: aboutTwinkle 3s ease-in-out infinite alternate;
+    transform-origin: center;
+
+    animation: aboutSkillSparkle 2s ease-in-out infinite alternate;
+}
+
+/* 星星輕微閃爍 */
+@keyframes aboutSkillSparkle {
+    0% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0.9;
+        transform: scale(1.1);
+    }
 }
 
 
@@ -606,8 +906,8 @@
             0 0 8px rgba(177,175,255,0.2);
     }
 
-    .about-skill-group::before {
-        left: -12px;
+    .about-skill-group h3::before {
+        left: -13px;
     }
 
 }
@@ -617,10 +917,14 @@
 @media (prefers-reduced-motion: reduce) {
 
     .about-glow,
+    .about-nebula,
     .about-star,
-    .about-header .bigtxt::after,
-    .about-section-title::after,
-    .about-skill-group::before {
+    .about-meteors::before,
+    .about-meteors::after,
+    .about-skill-group h3::before {
+        animation: none !important;
+    }
+    .about-meteor {
         animation: none !important;
     }
 
